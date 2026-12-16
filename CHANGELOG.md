@@ -2,6 +2,14 @@
 
 All notable changes to `@izhimu/pi-caveman` will be documented in this file.
 
+## [0.6.2] - 2026-12-16
+
+### Fixed
+- **Direct directory loading on pi & oh-my-pi**: changed `package.json` `pi.extensions` and `omp.extensions` from `["./extensions"]` to `["./extensions/caveman.ts"]`. Both hosts only look for `index.{ts,js}` inside a manifest-declared directory under direct directory loading (`-e <dir>` / `.pi/extensions/<dir>` / `.omp/extensions/<dir>`), which failed or silently loaded 0 extensions without an `index.ts`.
+
+### Testing
+- Added a manifest regression asserting `pi.extensions` and `omp.extensions` resolve directly to existing files; all 23 tests pass.
+
 ## [0.6.1] - 2026-11-19
 
 ### Fixed

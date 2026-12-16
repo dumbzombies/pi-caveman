@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
-import { join } from "node:path";
+import { readFileSync, existsSync, statSync } from "node:fs";
+import { join, resolve } from "node:path";
 
 const SKILLS = ["caveman", "ultracave", "megacave"];
 
@@ -14,3 +14,14 @@ for (const skillName of SKILLS) {
     assert.match(content, /\ndescription:\s*/, "must have frontmatter with description");
   });
 }
+
+test("package manifest points pi and omp extensions directly to existing files", () => {
+  const pkg = JSON.parse(readFileSync("package.json", "utf-8"));
+  for (const field of ["pi", "omp"]) {
+    const entries = pkg[field]?.extensions;
+    assert.ok(Array.isArray(entries) && entries.length > 0, `${field}.extensions must be non-empty`);
+    for (const entry of entries) {
+      assert.ok(statSync(resolve(entry)).isFile(), `${field}.extensions entry ${entry} must resolve to a file`);
+    }
+  }
+});

@@ -1,6 +1,6 @@
 {
   "name": "@izhimu/pi-caveman",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "description": "Caveman mode for pi and oh-my-pi — ultra-compressed communication, 65% output token savings",
   "type": "module",
   "keywords": [
@@ -33,7 +33,7 @@
   },
   "pi": {
     "extensions": [
-      "./extensions"
+      "./extensions/caveman.ts"
     ],
     "skills": [
       "./skills"
@@ -41,7 +41,7 @@
   },
   "omp": {
     "extensions": [
-      "./extensions"
+      "./extensions/caveman.ts"
     ],
     "skills": [
       "./skills"
