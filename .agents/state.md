@@ -31,9 +31,10 @@ Maintain and evolve the `@izhimu/pi-caveman` pi/omp extension package.
 None.
 
 ## Next Actions
-- Reinstall the extension for this machine's omp: `~/.omp/plugins/node_modules/@izhimu/pi-caveman` is
-  still **0.6.1**, so a normal `omp` run executes the old code (banner still in the prompt).
-- Publish: `npm publish` for `@izhimu/pi-caveman@0.8.0` when the user asks.
+- Publish: `npm publish` for `@izhimu/pi-caveman@0.8.0` when the user asks. Registry is still
+  0.6.2; the local omp install came from `github:dumbzombies/pi-caveman`.
+- Upstream has no push access from this account (`permissions: push: false`); work went to the fork
+  `dumbzombies/pi-caveman` and PR https://github.com/izhimu/pi-caveman/pull/1.
 - No token measurement exists for the rewritten megacave; the figure in `skills/caveman/README.md`
   is labelled as pre-rewrite.
 - `pi -p` fails in this environment with `Invalid model: standard` — a local model-config issue,
